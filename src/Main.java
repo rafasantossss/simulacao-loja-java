@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -7,9 +8,63 @@ public class Main {
         Scanner scanner3 = new Scanner(System.in);
         Scanner scanner4 = new Scanner(System.in);
 
+        ArrayList<String> usuarios = new ArrayList<>();
+        ArrayList<String> senhas = new ArrayList<>();
+
+        boolean logado = false;
+
         double Saldo = 0;
         int opcao1;
+        int inicio;
 
+        while (logado == false) {
+
+        System.out.println("\nBem vindo a loja");
+        System.out.println("1 - Logar");
+        System.out.println("2 - Cadastro");
+        System.out.println("0 - Sair");
+
+        inicio = scanner4.nextInt();
+
+        if (inicio == 1) {
+            System.out.println("Digite o usuario");
+            String novoUsuario = scanner2.next();
+
+            System.out.println("Digite o senha");
+            String novoSenha = scanner2.next();
+
+            for (int i = 0; i < usuarios.size(); i++) {
+                if (usuarios.get(i).equals(novoUsuario) ||
+                        senhas.get(i).equals(novoSenha)) {
+
+                    logado = true;
+                }
+            }
+            if (logado == false){
+                System.out.println("Incorreto");
+            }else{
+                System.out.println("Logado");
+            }
+        }
+
+        else if (inicio == 2) {
+            System.out.println("Digite o usuario");
+            String novoUsuario = scanner2.next();
+
+            System.out.println("Digite o senha");
+            String novoSenha = scanner2.next();
+
+            usuarios.add(novoUsuario);
+            senhas.add(novoSenha);
+
+            System.out.println("Feito");
+        }
+
+        else if (inicio == 0) {
+            System.out.println("Saindo...");
+            return;
+            }
+        }
         while (true) {
 
             System.out.println("\nBem vindo a loja");
@@ -90,7 +145,7 @@ public class Main {
 
             System.out.println("Quanto deseja retirar");
             double opcao4 = scanner3.nextInt();
-            if (opcao4 <= 0) {
+            if (opcao4 <= 0 || Saldo < opcao4) {
                 System.out.println("Valor invalido, insira outro valor");
             }else {
                 Saldo = Saldo - opcao4;
