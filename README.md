@@ -1,1 +1,0 @@
-# simula-o-loja-java
